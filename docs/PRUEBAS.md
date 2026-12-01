@@ -238,8 +238,8 @@ Comprobación en vivo (usuario ficticio `cliente@example.com`; el token se envej
 - Carga contra Render: se autorizó y ejecutó una prueba **controlada y de solo lectura** de 100, 1 000 y
   5 000 solicitudes (sección 16). Las cargas de 10 000 a 50 000 se mantienen en Docker local, para no
   agotar Render Free ni la cuota de Neon.
-- En Render, el límite anónimo de 60/min no se aplicó a peticiones directas (sección 16.4): revisar
-  `THROTTLE_ANON` y `NUM_PROXIES` en el servicio.
+- En Render, el límite anónimo de 60/min no se aplicaba a peticiones directas. Se corrigió el 1 de
+  diciembre de 2026 con `NUM_PROXIES=3` (sección 16.4).
 - Con más de 200 usuarios concurrentes escribiendo, el entorno local se satura (sección 10).
 
 ## 10. Entrega del 80 %: pruebas de carga con Locust (29 de octubre de 2026)
@@ -703,27 +703,38 @@ Resumen final de Locust (`*_consola.txt`); tiempos en milisegundos.
   20 minutos (94 solicitudes, 0 fallos). Se corrigió deteniendo la prueba desde otro greenlet y se repitió
   la etapa; la tabla muestra la repetición.
 
-### 16.4 Hallazgo: el límite anónimo no se aplica en Render
+### 16.4 Límite anónimo en Render: hallazgo y corrección
 
-Prueba aparte, también de solo lectura: 70 peticiones anónimas seguidas a `GET /api/faqs/`
-(`loadtest/resultados/render/*_R-rate-limit-faqs.txt`).
+Prueba aparte, también de solo lectura: 70 peticiones anónimas seguidas a `GET /api/faqs/`.
 
-| Entorno | Resultado | Esperado (`THROTTLE_ANON=60/min`) |
-|---|---|---|
-| Docker local | 60 × 200 y 10 × 429 | Correcto |
-| Render | **70 × 200, ningún 429** | No aplicado |
+| Entorno | Fecha | Resultado | Esperado (`THROTTLE_ANON=60/min`) |
+|---|---|---|---|
+| Docker local | 29 oct. 2026 | 60 × 200 y 10 × 429 | Correcto |
+| Render, sin `NUM_PROXIES` | 11 nov. 2026 | **70 × 200, ningún 429** (`loadtest/resultados/render/*_R-rate-limit-faqs.txt`) | No aplicado |
+| Render, `NUM_PROXIES=3` | 1 dic. 2026 | **60 × 200 y 10 × 429**; la primera 429 con `Retry-After: 40` | Correcto |
 
-El código funciona (lo demuestra el entorno local y `test_rate_limit_and_errors.py`), así que la
-diferencia está en la configuración de Render. Causas probables:
+**Causa.** `NUM_PROXIES` no estaba definida en Render, así que DRF usaba la cabecera `X-Forwarded-For`
+completa como identificador. Un registro temporal de Gunicorn mostró que en Render esa cabecera llega con
+tres direcciones: `cliente, Cloudflare, proxy interno de Render`. La de Cloudflare cambia en cada conexión,
+así que cada petición contaba como un visitante distinto. Con `NUM_PROXIES=2` (valor previsto) DRF toma
+justo la IP de Cloudflare y el resultado seguía siendo 70 × 200.
 
-1. `THROTTLE_ANON` está definida con un valor más alto en Render. `DESPLIEGUE.md` §4 indica subirla para
-   una prueba de carga y restaurarla después.
-2. `NUM_PROXIES=2` toma como IP del cliente una dirección intermedia que cambia en cada conexión (por
-   ejemplo, la de Cloudflare), y cada petición cuenta como un visitante distinto.
+**Corrección.** En *Environment* del backend: `NUM_PROXIES=3`, `WIDGET_NUM_PROXIES=3` (con `1` todos los
+visitantes del widget compartían el límite del proxy interno) y `THROTTLE_ANON=60/min` explícito. El
+registro temporal (`GUNICORN_CMD_ARGS`) se retiró después del diagnóstico.
 
-Cómo confirmarlo sin escribir en producción: revisar `THROTTLE_ANON` y `NUM_PROXIES` en *Environment*
-del backend en Render, y comparar el campo «Origen» de dos accesos propios en `/admin/auditoria`. Si el
-origen cambia entre accesos, la causa es la segunda. **No se modificó producción.**
+Primera respuesta 429:
+
+```
+HTTP/2 429
+content-type: application/json
+retry-after: 40
+{"error":{"code":"throttled","message":"Solicitud fue regulada (throttled). Se espera que esté disponible en 40 segundos."}}
+```
+
+**Limitación.** Las peticiones que el frontend hace desde su servidor llegan con más saltos en
+`X-Forwarded-For`; con `NUM_PROXIES=3` comparten el límite del servidor del frontend. Las peticiones
+directas del navegador y del widget usan la IP real del visitante.
 
 ## 17. Código ofuscado (11 de noviembre de 2026)
 

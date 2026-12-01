@@ -50,11 +50,11 @@ Se usa otro Web Service gratuito de Render, que ya conocen y permite Docker. No 
    | Variable | Valor |
    |---|---|
    | `CORS_ALLOWED_ORIGINS` | `https://<frontend>.onrender.com` (sin barra final y sin `*`) |
-   | `NUM_PROXIES` | `2` (ver la sección 3) |
+   | `NUM_PROXIES` | `3` (ver la sección 3) |
    | `POSTGRES_CONN_MAX_AGE` | `60` |
    | `DJANGO_ALLOWED_HOSTS` | `<backend>.onrender.com` |
    | `DJANGO_HTTPS` | `true` (cookies seguras, HSTS de 1 h y redirección a HTTPS; `/api/health/` queda exento) |
-   | `WIDGET_NUM_PROXIES` | `1` (plataforma multiempresa: el widget llama a la API directo desde el navegador; con `NUM_PROXIES=2` un visitante podría falsear su IP y saltarse los límites del widget) |
+   | `WIDGET_NUM_PROXIES` | `3` (el widget llama a la API directo desde el navegador; la petición pasa por los mismos 3 saltos que cualquier petición directa) |
    | `WIDGET_PREVIEW_ORIGINS` | `https://<frontend>.onrender.com` (vista previa del widget en el panel) |
    | `CATALOG_ALLOWED_HOSTS` | Opcional: host de la API de productos de la tienda, para el conector de catálogo |
 
@@ -77,7 +77,7 @@ Se usa otro Web Service gratuito de Render, que ya conocen y permite Docker. No 
 | Riesgo | Efecto | Mitigación |
 |---|---|---|
 | La instancia gratuita se duerme tras ~15 min sin tráfico | La primera petición tarda decenas de segundos | El frontend muestra la pantalla "El servidor tardó demasiado" con "Reintentar"; para la demostración, abrir el sitio unos minutos antes |
-| `NUM_PROXIES` incorrecto | Con un valor bajo, todos los usuarios compartirían el límite del servidor del frontend; con uno alto, el cliente podría falsear su IP | Valor previsto `2`: proxy de Render del frontend y del backend. Confirmar con una petición real revisando el campo "Origen" en `/admin/auditoria` |
+| `NUM_PROXIES` incorrecto | Con un valor bajo, todos los usuarios compartirían el límite del servidor del frontend; con uno alto, el cliente podría falsear su IP | Valor verificado el 1 de diciembre de 2026: `3`. En Render, `X-Forwarded-For` llega como `cliente, Cloudflare, proxy interno de Render`; con `2` se tomaba la IP de Cloudflare, que cambia en cada conexión, y el límite no se aplicaba. Las peticiones que el frontend hace desde su servidor comparten el límite del servidor del frontend |
 | 512 MB de RAM en el plan Free | Dos procesos (API y chatbot) comparten memoria | `GUNICORN_WORKERS=1`, el chatbot con 1 proceso, `--max-requests` recicla procesos |
 | Pruebas de carga contra Render | Pueden agotar las horas gratuitas o bloquear la cuenta por abuso | Solo con autorización y un volumen bajo (sección 4) |
 | Neon Free: ventana de restauración corta | Un error de datos detectado tarde no se puede revertir desde Neon | Respaldos propios con `infra/backup/respaldar.sh --neon` (ver `BACKUPS.md`) |
