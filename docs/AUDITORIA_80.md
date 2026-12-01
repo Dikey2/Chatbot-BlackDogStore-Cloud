@@ -48,7 +48,7 @@ Fecha: 29 de octubre de 2026. Rama de trabajo: `feat/entrega-80`, creada desde `
 ## Riesgos de seguridad detectados
 
 - **Rate limit detrás de proxy:** DRF usa la cabecera `X-Forwarded-For` completa cuando `NUM_PROXIES` no está definido. Detrás del proxy de Render un cliente puede variar esa cabecera para eludir el límite. Se agrega `NUM_PROXIES` configurable.
-- **Archivo `00_INSTRUCCIONES_…md` en el repositorio público:** contiene instrucciones internas del equipo. Pendiente de decisión del equipo.
+- **Archivo `00_INSTRUCCIONES_…md` en el repositorio público:** contiene instrucciones internas del equipo. Retirado del repositorio el 1 de diciembre de 2026.
 
 ## Estado al cierre (29 de octubre de 2026)
 
