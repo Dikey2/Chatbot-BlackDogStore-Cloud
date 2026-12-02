@@ -1,0 +1,64 @@
+Unable to find image 'locustio/locust:2.46.7' locally
+2.46.7: Pulling from locustio/locust
+4f4fb700ef54: Pulling fs layer
+8ca6b81b20b1: Pulling fs layer
+bd36565c0fde: Pulling fs layer
+824667651933: Pulling fs layer
+8cd4cf3fa73d: Pulling fs layer
+da822410c3eb: Pulling fs layer
+e47dc067723d: Pulling fs layer
+663cca94e8d0: Pulling fs layer
+ce97e8084c06: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+60b98827832b: Download complete
+824667651933: Download complete
+bd36565c0fde: Download complete
+da822410c3eb: Download complete
+8ca6b81b20b1: Download complete
+8cd4cf3fa73d: Download complete
+bd36565c0fde: Pull complete
+824667651933: Pull complete
+8cd4cf3fa73d: Pull complete
+8ca6b81b20b1: Pull complete
+663cca94e8d0: Download complete
+ce97e8084c06: Download complete
+e47dc067723d: Download complete
+da822410c3eb: Pull complete
+e47dc067723d: Pull complete
+ce97e8084c06: Pull complete
+4f4fb700ef54: Pull complete
+663cca94e8d0: Pull complete
+Digest: sha256:8492fcaa6a07314551590f579219204e459d9fdc9dde060843bd2896e7a7259f
+Status: Downloaded newer image for locustio/locust:2.46.7
+[2026-11-16 14:38:12,666] c98a037d1669/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-16 14:38:12,668] c98a037d1669/INFO/locust.main: Run time limit set to 1200 seconds
+[2026-11-16 14:38:12,669] c98a037d1669/INFO/locust.runners: Ramping to 10 users at a rate of 10.00 per second
+[2026-11-16 14:38:12,669] c98a037d1669/INFO/locust.runners: All users spawned: {"Visitante": 10} (10 total users)
+[2026-11-16 14:39:15,711] c98a037d1669/ERROR/locust.runners: While stopping users, we encountered a user that didn't have proper args <Greenlet at 0xffffa0438040: _run>
+[2026-11-16 14:39:15,782] c98a037d1669/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      API /api/health/ (Neon + chatbot)                                                248     0(0.00%) |    220     185     453    200 |    3.94        0.00
+GET      API /api/health/live/                                                            362     0(0.00%) |    210     180     495    190 |    5.75        0.00
+GET      API /widget.js                                                                   236     0(0.00%) |    232     185     569    210 |    3.75        0.00
+GET      Frontend /login                                                                  151     0(0.00%) |    276     187     707    230 |    2.40        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       997     0(0.00%) |    228     180     707    210 |   15.83        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      API /api/health/ (Neon + chatbot)                                                     200    210    230    250    280    300    360    400    450    450    450    248
+GET      API /api/health/live/                                                                 190    210    220    240    260    280    330    400    500    500    500    362
+GET      API /widget.js                                                                        210    240    260    270    290    310    360    380    570    570    570    236
+GET      Frontend /login                                                                       230    270    290    350    440    520    630    660    710    710    710    151
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            210    220    250    260    280    350    440    510    710    710    710    997
+
+== recuperación
+200 0.443489s
+200 0.356088s
+200 0.330066s
+200 0.350656s
+200 0.396536s

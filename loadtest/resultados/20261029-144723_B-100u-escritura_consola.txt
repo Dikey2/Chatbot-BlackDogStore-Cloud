@@ -1,0 +1,31 @@
+ Container blackdog-chatbot-locust-run-8754457c2d69 Creating 
+ Container blackdog-chatbot-locust-run-8754457c2d69 Created 
+[2026-10-29 19:47:27,356] e3ee9aede2ef/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:47:27,359] e3ee9aede2ef/INFO/locust.main: Run time limit set to 60 seconds
+[2026-10-29 19:47:27,361] e3ee9aede2ef/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-10-29 19:47:36,388] e3ee9aede2ef/INFO/locust.runners: All users spawned: {"Escritura": 100} (100 total users)
+[2026-10-29 19:48:27,058] e3ee9aede2ef/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 19:48:27,254] e3ee9aede2ef/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                 100     0(0.00%) |   3967     764    5934   4400 |    1.67        0.00
+POST     /api/auth/register/                                                              100     0(0.00%) |   3173     397    5958   3300 |    1.67        0.00
+GET      /api/chat/conversations/latest/                                                 1370     0(0.00%) |    185      15    5519    110 |   22.92        0.00
+POST     /api/chat/messages/                                                             5317     0(0.00%) |    223      18    5775    120 |   88.96        0.00
+GET      /api/faqs/                                                                      1338     0(0.00%) |    197      12    5526    110 |   22.39        0.00
+GET      /api/health/                                                                    1358     0(0.00%) |    211       6    5477     98 |   22.72        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      9583     0(0.00%) |    282       6    5958    120 |  160.33        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                     4400   4800   5400   5600   5700   5800   5900   5900   5900   5900   5900    100
+POST     /api/auth/register/                                                                  3300   4100   4400   4700   5400   5600   6000   6000   6000   6000   6000    100
+GET      /api/chat/conversations/latest/                                                       110    140    160    180    250    350    660   2700   5500   5500   5500   1370
+POST     /api/chat/messages/                                                                   120    150    170    190    280    380   1900   4100   5500   5800   5800   5317
+GET      /api/faqs/                                                                            110    140    160    180    270    390    700   3100   5500   5500   5500   1338
+GET      /api/health/                                                                           98    130    150    170    260    410   2600   4000   5300   5500   5500   1358
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            120    150    170    190    310    620   3800   4900   5800   6000   6000   9583
+

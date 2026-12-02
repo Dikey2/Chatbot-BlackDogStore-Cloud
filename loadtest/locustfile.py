@@ -22,13 +22,31 @@ Modalidades:
 Las cuentas de lectura son las de ``seed_demo``; su contraseña llega por la
 variable ``DEMO_PASSWORD`` y nunca se escribe en este archivo ni en los
 resultados.
+
+Guardado automático (pensado para la interfaz web en vivo, servicio
+``locust-ui`` de ``docker-compose.loadtest.yml``): si ``RESULTS_NAME`` tiene
+valor, cada vez que una prueba se detiene (botón Stop, fin del presupuesto
+``TOTAL_REQUESTS`` o cierre de Locust) se escriben en ``resultados/``:
+
+- ``<fecha>_<RESULTS_NAME>_stats.csv``: resumen por ruta y total.
+- ``<fecha>_<RESULTS_NAME>_failures.csv`` y ``_exceptions.csv``.
+- ``<fecha>_<RESULTS_NAME>.html``: el reporte de Locust con sus gráficos.
+
+Sin ``RESULTS_NAME`` no se guarda nada aquí: ``ejecutar.sh`` ya guarda con
+``--csv`` y ``--html``.
 """
+import csv
 import os
 import random
 import uuid
+from datetime import datetime
+from pathlib import Path
 
+import gevent
 from locust import HttpUser, between, events, task
 from locust.exception import StopUser
+from locust.html import get_html_report
+from locust.stats import PERCENTILES_TO_REPORT, StatsCSV
 
 PASSWORD = "Clave-ficticia-123"
 QUESTIONS = [
@@ -42,10 +60,49 @@ TOTAL = int(os.environ.get("TOTAL_REQUESTS", "0"))
 remaining = TOTAL
 
 
+RESULTS_NAME = os.environ.get("RESULTS_NAME", "").strip()
+RESULTS_DIR = Path(__file__).resolve().parent / "resultados"
+_saved = False
+
+
 @events.test_start.add_listener
 def _reset_budget(**_):
-    global remaining
+    global remaining, _saved
     remaining = TOTAL
+    _saved = False
+
+
+def _save_results(environment):
+    """Escribe los resultados de la prueba que acaba de terminar (una vez por prueba)."""
+    global _saved
+    if not RESULTS_NAME or _saved or not environment.stats.total.num_requests:
+        return
+    _saved = True
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    base = RESULTS_DIR / f"{stamp}_{RESULTS_NAME}"
+    RESULTS_DIR.mkdir(exist_ok=True)
+    writer = StatsCSV(environment, PERCENTILES_TO_REPORT)
+    for suffix, write in (
+        ("_stats.csv", writer.requests_csv),
+        ("_failures.csv", writer.failures_csv),
+        ("_exceptions.csv", writer.exceptions_csv),
+    ):
+        with open(f"{base}{suffix}", "w", newline="", encoding="utf-8") as f:
+            write(csv.writer(f))
+    with open(f"{base}.html", "w", encoding="utf-8") as f:
+        f.write(get_html_report(environment, show_download_link=False))
+    print(f"Resultados guardados en loadtest/resultados/{base.name}_*")
+
+
+@events.test_stop.add_listener
+def _save_on_stop(environment, **_):
+    _save_results(environment)
+
+
+@events.quitting.add_listener
+def _save_on_quit(environment, **_):
+    # Ctrl+C durante una prueba: test_stop puede no llegar a dispararse.
+    _save_results(environment)
 
 
 class Base(HttpUser):
@@ -58,7 +115,15 @@ class Base(HttpUser):
         if TOTAL <= 0:
             return
         if remaining <= 0:
-            self.environment.runner.quit()
+            runner = self.environment.runner
+            if self.environment.web_ui is None:
+                runner.quit()
+            elif remaining == 0:
+                # Interfaz web: se detiene la prueba sin cerrar Locust, así la página
+                # sigue mostrando los resultados. Se lanza aparte porque stop() mata
+                # a los usuarios, incluido el que está ejecutando esta línea.
+                remaining -= 1
+                gevent.spawn(runner.stop)
             raise StopUser()
         remaining -= 1
 

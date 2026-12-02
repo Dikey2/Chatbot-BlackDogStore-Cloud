@@ -1,0 +1,40 @@
+ Container blackdog-chatbot-db-1 Running 
+ Container blackdog-chatbot-chatbot-1 Running 
+ Container blackdog-chatbot-backend-1 Running 
+ Container blackdog-chatbot-db-1 Waiting 
+ Container blackdog-chatbot-chatbot-1 Waiting 
+ Container blackdog-chatbot-db-1 Healthy 
+ Container blackdog-chatbot-chatbot-1 Healthy 
+ Container blackdog-chatbot-locust-run-be434fbbfc1a Creating 
+ Container blackdog-chatbot-locust-run-be434fbbfc1a Created 
+[2026-10-29 19:15:27,554] a14ff7722c5c/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:15:27,556] a14ff7722c5c/INFO/locust.main: Run time limit set to 60 seconds
+[2026-10-29 19:15:27,559] a14ff7722c5c/INFO/locust.runners: Ramping to 100 users at a rate of 20.00 per second
+[2026-10-29 19:15:31,570] a14ff7722c5c/INFO/locust.runners: All users spawned: {"Lectura": 50, "LecturaAsesor": 50} (100 total users)
+[2026-10-29 19:17:27,067] a14ff7722c5c/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 19:17:27,662] a14ff7722c5c/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                 100     0(0.00%) |   1406     422    2441   1400 |    0.83        0.00
+GET      /api/chat/conversations/ (propias)                                              1224     0(0.00%) |    225       7   11917     48 |   10.22        0.00
+GET      /api/chat/conversations/?status=[estado]&page=[n]                               5606     0(0.00%) |    204       8   11958     51 |   46.80        0.00
+GET      /api/chat/conversations/latest/                                                 1240     0(0.00%) |    199       8   11939     49 |   10.35        0.00
+GET      /api/faqs/                                                                      1860     0(0.00%) |    201       7   11881     50 |   15.53        0.00
+GET      /api/health/                                                                     641     0(0.00%) |    244       4   11903     39 |    5.35        0.00
+GET      /api/users/me/                                                                   590     0(0.00%) |    119       5   11706     41 |    4.93        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11261     0(0.00%) |    214       4   11958     50 |   94.02        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                     1400   1600   1700   1900   2100   2200   2400   2400   2400   2400   2400    100
+GET      /api/chat/conversations/ (propias)                                                     48     74    100    120    210    420   1700   6500  12000  12000  12000   1224
+GET      /api/chat/conversations/?status=[estado]&page=[n]                                      51     75     97    120    210    400   1500   2300  12000  12000  12000   5606
+GET      /api/chat/conversations/latest/                                                        49     72     94    110    190    330   1300   3900  12000  12000  12000   1240
+GET      /api/faqs/                                                                             50     72     92    110    200    400   1300   2400  12000  12000  12000   1860
+GET      /api/health/                                                                           39     66     91    120    220    560   2100   9700  12000  12000  12000    641
+GET      /api/users/me/                                                                         41     63     82     98    160    240    620   1100  12000  12000  12000    590
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             50     74     98    120    210    510   1500   3100  12000  12000  12000  11261
+

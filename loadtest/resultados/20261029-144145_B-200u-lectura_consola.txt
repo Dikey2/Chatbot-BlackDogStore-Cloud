@@ -1,0 +1,33 @@
+ Container blackdog-chatbot-locust-run-4281c41c858b Creating 
+ Container blackdog-chatbot-locust-run-4281c41c858b Created 
+[2026-10-29 19:41:49,303] 96878a5dd2aa/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:41:49,308] 96878a5dd2aa/INFO/locust.main: Run time limit set to 60 seconds
+[2026-10-29 19:41:49,311] 96878a5dd2aa/INFO/locust.runners: Ramping to 200 users at a rate of 20.00 per second
+[2026-10-29 19:41:58,474] 96878a5dd2aa/INFO/locust.runners: All users spawned: {"Lectura": 100, "LecturaAsesor": 100} (200 total users)
+[2026-10-29 19:42:48,951] 96878a5dd2aa/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 19:42:49,253] 96878a5dd2aa/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                 200     0(0.00%) |   4145     425    9308   3300 |    3.35        0.00
+GET      /api/chat/conversations/ (propias)                                              1296     0(0.00%) |    591     243    7972    450 |   21.68        0.00
+GET      /api/chat/conversations/?status=[estado]&page=[n]                               5620     0(0.00%) |    612     236    8865    450 |   94.01        0.00
+GET      /api/chat/conversations/latest/                                                 1221     0(0.00%) |    622     246    8792    450 |   20.42        0.00
+GET      /api/faqs/                                                                      1863     0(0.00%) |    624     239    8722    450 |   31.16        0.00
+GET      /api/health/                                                                     573     0(0.00%) |    546     235    7908    430 |    9.58        0.00
+GET      /api/users/me/                                                                   645     0(0.00%) |    673     239    8095    440 |   10.79        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11418     0(0.00%) |    675     235    9308    450 |  190.99        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                     3300   5800   6600   7300   7900   8400   8900   9300   9300   9300   9300    200
+GET      /api/chat/conversations/ (propias)                                                    450    510    550    570    640    700   3500   6200   8000   8000   8000   1296
+GET      /api/chat/conversations/?status=[estado]&page=[n]                                     450    510    560    580    640    720   4200   6700   8400   8900   8900   5620
+GET      /api/chat/conversations/latest/                                                       450    510    550    580    650    720   5100   6300   8100   8800   8800   1221
+GET      /api/faqs/                                                                            450    510    550    580    640    710   5100   6300   8100   8700   8700   1863
+GET      /api/health/                                                                          430    500    530    560    610    660   2200   6000   7900   7900   7900    573
+GET      /api/users/me/                                                                        440    510    550    570    640   1000   6000   6300   8100   8100   8100    645
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            450    520    560    590    650   1300   5800   7400   8600   9300   9300  11418
+

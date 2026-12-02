@@ -30,7 +30,7 @@ done
 docker run --rm -v "$PWD/loadtest/render:/mnt/locust" -v "$PWD/$OUT:/mnt/out" -w /mnt/locust \
   -e TOTAL_REQUESTS="$TOTAL" -e FRONTEND_URL="$WEB" locustio/locust:2.46.7 \
   -f locustfile_render.py --headless --host "$API" --users "$USERS" --spawn-rate "$USERS" \
-  --run-time 20m --csv "/mnt/out/$TAG" --html "/mnt/out/$TAG.html" --only-summary \
+  --run-time "${RUN_TIME:-20m}" --csv "/mnt/out/$TAG" --html "/mnt/out/$TAG.html" --only-summary \
   2>&1 | tee "$OUT/${TAG}_consola.txt"
 
 # 3. Recuperación: 5 peticiones de salud después de la carga.

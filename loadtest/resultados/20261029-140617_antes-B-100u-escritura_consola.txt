@@ -1,0 +1,38 @@
+ Container blackdog-chatbot-chatbot-1 Running 
+ Container blackdog-chatbot-backend-1 Running 
+ Container blackdog-chatbot-db-1 Running 
+ Container blackdog-chatbot-db-1 Waiting 
+ Container blackdog-chatbot-chatbot-1 Waiting 
+ Container blackdog-chatbot-chatbot-1 Healthy 
+ Container blackdog-chatbot-db-1 Healthy 
+ Container blackdog-chatbot-locust-run-31031f7a9538 Creating 
+ Container blackdog-chatbot-locust-run-31031f7a9538 Created 
+[2026-10-29 19:06:19,127] 8faf0ebf4581/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:06:19,131] 8faf0ebf4581/INFO/locust.main: Run time limit set to 60 seconds
+[2026-10-29 19:06:19,133] 8faf0ebf4581/INFO/locust.runners: Ramping to 100 users at a rate of 20.00 per second
+[2026-10-29 19:06:23,144] 8faf0ebf4581/INFO/locust.runners: All users spawned: {"Escritura": 100} (100 total users)
+[2026-10-29 19:07:18,764] 8faf0ebf4581/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 19:07:19,077] 8faf0ebf4581/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                 100     0(0.00%) |   5511    1362    7785   6400 |    1.67        0.00
+POST     /api/auth/register/                                                              100     0(0.00%) |   3199     401    7091   2900 |    1.67        0.00
+GET      /api/chat/conversations/latest/                                                  623     0(0.00%) |    914     558    7312    760 |   10.42        0.00
+POST     /api/chat/messages/                                                             2302     0(0.00%) |    946     563    7487    770 |   38.49        0.00
+GET      /api/faqs/                                                                       511     0(0.00%) |    884     542    7332    740 |    8.54        0.00
+GET      /api/health/                                                                     543     0(0.00%) |    863     543    7314    740 |    9.08        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4179     0(0.00%) |   1086     401    7785    770 |   69.88        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                     6400   7400   7500   7500   7600   7700   7800   7800   7800   7800   7800    100
+POST     /api/auth/register/                                                                  2900   3500   4600   5300   6200   6600   7100   7100   7100   7100   7100    100
+GET      /api/chat/conversations/latest/                                                       760    810    870    910    970   1100   4300   5900   7300   7300   7300    623
+POST     /api/chat/messages/                                                                   770    820    880    920    980   1100   4300   6600   7500   7500   7500   2302
+GET      /api/faqs/                                                                            740    780    840    870    960   1000   3900   5900   7300   7300   7300    511
+GET      /api/health/                                                                          740    780    810    870    940   1100   3400   5200   7300   7300   7300    543
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            770    820    890    930   1100   3500   6600   7400   7700   7800   7800   4179
+

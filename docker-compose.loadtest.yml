@@ -37,3 +37,30 @@ services:
       --csv resultados/carga --html resultados/carga.html --only-summary
     depends_on:
       - backend
+
+  # Demostración en vivo con la interfaz web de Locust: http://localhost:8089
+  #   docker compose -f docker-compose.yml -f docker-compose.loadtest.yml --profile en-vivo up locust-ui
+  # Al detenerse cada prueba, locustfile.py guarda los resultados en
+  # loadtest/resultados/<fecha>_<RESULTS_NAME>_* (ver su docstring).
+  locust-ui:
+    image: locustio/locust:2.46.7
+    profiles: ["en-vivo"]
+    working_dir: /mnt/locust
+    volumes:
+      - ./loadtest:/mnt/locust
+    ports:
+      - "127.0.0.1:8089:8089"
+    environment:
+      TOTAL_REQUESTS: ${TOTAL_REQUESTS:-10000}
+      RESULTS_NAME: ${RESULTS_NAME:-en-vivo}
+      # Hora local en el nombre de los archivos, igual que ejecutar.sh.
+      TZ: ${TZ:-America/Lima}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      WIDGET_ID: ${SEED_PILOT_PUBLIC_ID:-bd_demo_blackdog}
+      WIDGET_ORIGIN: ${WIDGET_ORIGIN:-http://localhost:3002}
+    command: >
+      -f locustfile.py --host http://backend:8000
+      --users ${LOAD_USERS:-100} --spawn-rate 10
+      ${LOCUST_CLASSES:-Lectura LecturaAsesor Widget}
+    depends_on:
+      - backend

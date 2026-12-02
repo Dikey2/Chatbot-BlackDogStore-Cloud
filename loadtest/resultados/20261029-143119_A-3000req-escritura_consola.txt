@@ -1,0 +1,43 @@
+ Container blackdog-chatbot-locust-run-c3adecec70a3 Creating 
+ Container blackdog-chatbot-locust-run-c3adecec70a3 Created 
+[2026-10-29 19:31:23,535] 6785a6908e89/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:31:23,537] 6785a6908e89/INFO/locust.main: Run time limit set to 900 seconds
+[2026-10-29 19:31:23,539] 6785a6908e89/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-10-29 19:31:27,572] 6785a6908e89/INFO/locust.runners: All users spawned: {"Escritura": 50} (50 total users)
+[2026-10-29 19:31:53,822] 6785a6908e89/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                  50     0(0.00%) |   2449     549    4252   2700 |    1.66        0.00
+POST     /api/auth/register/                                                               50     0(0.00%) |   2053     359    4102   1900 |    1.66        0.00
+GET      /api/chat/conversations/latest/                                                  379     0(0.00%) |    109      11    3599     21 |   12.61        0.00
+POST     /api/chat/messages/                                                             1647     0(0.00%) |    114      16    3870     32 |   54.80        0.00
+GET      /api/faqs/                                                                       426     0(0.00%) |     91      10    3308     22 |   14.18        0.00
+GET      /api/health/                                                                     447     0(0.00%) |     95       4    3765     11 |   14.87        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2999     0(0.00%) |    178       4    4252     28 |   99.79        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                     2700   3200   3200   3300   3500   4200   4300   4300   4300   4300   4300     50
+POST     /api/auth/register/                                                                  1900   2700   3100   3300   3600   3900   4100   4100   4100   4100   4100     50
+GET      /api/chat/conversations/latest/                                                        21     30     41     60    110    150   1900   3300   3600   3600   3600    379
+POST     /api/chat/messages/                                                                    32     41     55     73    120    190   1800   2100   3600   3900   3900   1647
+GET      /api/faqs/                                                                             22     31     41     59    110    170   1100   2000   3300   3300   3300    426
+GET      /api/health/                                                                           11     18     27     35     97    140   2000   2900   3800   3800   3800    447
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             28     39     55     77    140   1100   2900   3300   4200   4300   4300   2999
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.13/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-29T19:31:53Z <Greenlet at 0xffff84c72ca0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xffff84c80d70>>> failed with ValueError
+
+[2026-10-29 19:31:53,852] 6785a6908e89/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0xffff84c72ca0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xffff84c80d70>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.13/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ^^^^^^^

@@ -1,0 +1,35 @@
+ Container blackdog-chatbot-locust-run-79f8baa9c4f5 Creating 
+ Container blackdog-chatbot-locust-run-79f8baa9c4f5 Created 
+[2026-10-29 19:30:36,041] 72d594589dcd/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:30:36,044] 72d594589dcd/INFO/locust.main: Run time limit set to 900 seconds
+[2026-10-29 19:30:36,045] 72d594589dcd/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-10-29 19:30:40,063] 72d594589dcd/INFO/locust.runners: All users spawned: {"Lectura": 25, "LecturaAsesor": 25} (50 total users)
+[2026-10-29 19:30:58,913] 72d594589dcd/ERROR/locust.runners: While stopping users, we encountered a user that didn't have proper args <Greenlet "Greenlet-14" at 0xffff84688b80: _run>
+[2026-10-29 19:30:58,916] 72d594589dcd/ERROR/locust.runners: While stopping users, we encountered a user that didn't have proper args <Greenlet "Greenlet-14" at 0xffff84688b80: _run>
+[2026-10-29 19:30:58,917] 72d594589dcd/ERROR/locust.runners: While stopping users, we encountered a user that didn't have proper args <Greenlet "Greenlet-14" at 0xffff84688b80: _run>
+[2026-10-29 19:30:59,046] 72d594589dcd/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                  50     0(0.00%) |    587     240    1265    580 |    2.20        0.00
+GET      /api/chat/conversations/ (propias)                                               319     0(0.00%) |     47       4     848     13 |   14.01        0.00
+GET      /api/chat/conversations/?status=[estado]&page=[n]                               1501     0(0.00%) |     49       5     860     16 |   65.90        0.00
+GET      /api/chat/conversations/latest/                                                  353     0(0.00%) |     53       5     848     13 |   15.50        0.00
+GET      /api/faqs/                                                                       472     0(0.00%) |     50       4     838     14 |   20.72        0.00
+GET      /api/health/                                                                     142     0(0.00%) |     36       2     643      8 |    6.23        0.00
+GET      /api/users/me/                                                                   163     0(0.00%) |     66       3     849      9 |    7.16        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3000     0(0.00%) |     59       2    1265     15 |  131.71        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                      580    700    750    830    920   1100   1300   1300   1300   1300   1300     50
+GET      /api/chat/conversations/ (propias)                                                     13     16     22     29     69    180    730    810    850    850    850    319
+GET      /api/chat/conversations/?status=[estado]&page=[n]                                      16     20     25     30     75    190    590    800    860    860    860   1501
+GET      /api/chat/conversations/latest/                                                        13     17     21     29     78    240    780    820    850    850    850    353
+GET      /api/faqs/                                                                             14     19     25     31     94    280    550    720    840    840    840    472
+GET      /api/health/                                                                            8     11     15     19     49    160    560    590    640    640    640    142
+GET      /api/users/me/                                                                          9     13     20     26    110    630    800    840    850    850    850    163
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             15     19     25     33    100    380    730    830   1100   1300   1300   3000
+

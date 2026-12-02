@@ -1,0 +1,46 @@
+ Container blackdog-chatbot-locust-run-038218d10f96 Creating 
+ Container blackdog-chatbot-locust-run-038218d10f96 Created 
+[2026-10-29 19:56:34,634] 30d6f51708be/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-29 19:56:34,636] 30d6f51708be/INFO/locust.main: Run time limit set to 60 seconds
+[2026-10-29 19:56:34,637] 30d6f51708be/INFO/locust.runners: Ramping to 300 users at a rate of 30.00 per second
+[2026-10-29 19:56:43,727] 30d6f51708be/INFO/locust.runners: All users spawned: {"Lectura": 150, "LecturaAsesor": 150} (300 total users)
+[2026-10-29 19:57:34,421] 30d6f51708be/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 19:57:34,974] 30d6f51708be/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/auth/login/                                                                 300     0(0.00%) |   4337     582    9761   3700 |    4.99        0.00
+GET      /api/chat/conversations/ (propias)                                              1361     0(0.00%) |    956     339    9303    680 |   22.62        0.00
+GET      /api/chat/conversations/?status=[estado]&page=[n]                               6280     0(0.00%) |    915     347    9239    700 |  104.35        0.00
+GET      /api/chat/conversations/latest/                                                 1393     0(0.00%) |    911     348    9283    710 |   23.15        0.00
+GET      /api/faqs/                                                                      2075     0(0.00%) |    912     353    9267    670 |   34.48        0.00
+GET      /api/health/                                                                     731     0(0.00%) |    867     344    8563    670 |   12.15        0.00
+GET      /api/users/me/                                                                   696     0(0.00%) |    903     346    8461    690 |   11.57        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     12836     0(0.00%) |    995     339    9761    710 |  213.29        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/auth/login/                                                                     3700   6000   6800   7200   8400   8900   9600   9700   9800   9800   9800    300
+GET      /api/chat/conversations/ (propias)                                                    680    810    910    970   1200   2200   6100   8100   8900   9300   9300   1361
+GET      /api/chat/conversations/?status=[estado]&page=[n]                                     700    820    920    970   1200   1500   5000   6800   8700   9200   9200   6280
+GET      /api/chat/conversations/latest/                                                       710    840    930    990   1200   1600   5700   7900   9100   9300   9300   1393
+GET      /api/faqs/                                                                            670    810    910    970   1200   1600   5400   8100   8900   9300   9300   2075
+GET      /api/health/                                                                          670    790    870    910   1100   1400   5900   7900   8600   8600   8600    731
+GET      /api/users/me/                                                                        690    800    890    930   1100   1500   5900   8200   8500   8500   8500    696
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            710    830    930   1000   1300   2600   6700   8300   9300   9700   9800  12836
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.13/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-29T19:57:34Z <Greenlet at 0xffffb4382d40: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xffffb4390d70>>> failed with ValueError
+
+[2026-10-29 19:57:35,001] 30d6f51708be/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0xffffb4382d40: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xffffb4390d70>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.13/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ^^^^^^^

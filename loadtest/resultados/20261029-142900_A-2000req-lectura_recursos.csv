@@ -1,0 +1,19 @@
+hora,contenedor,cpu,memoria,conexiones_pg
+14:29:03,blackdog-chatbot-backend-1,113.55%,213.1MiB / 3.825GiB,5
+14:29:03,blackdog-chatbot-db-1,13.25%,130.3MiB / 3.825GiB,5
+14:29:03,blackdog-chatbot-chatbot-1,36.14%,95.18MiB / 3.825GiB,5
+14:29:06,blackdog-chatbot-backend-1,352.47%,213.4MiB / 3.825GiB,5
+14:29:06,blackdog-chatbot-db-1,24.59%,130.5MiB / 3.825GiB,5
+14:29:06,blackdog-chatbot-chatbot-1,5.18%,95.49MiB / 3.825GiB,5
+14:29:09,blackdog-chatbot-backend-1,122.56%,213.4MiB / 3.825GiB,5
+14:29:09,blackdog-chatbot-db-1,46.18%,131.1MiB / 3.825GiB,5
+14:29:09,blackdog-chatbot-chatbot-1,3.25%,95.8MiB / 3.825GiB,5
+14:29:13,blackdog-chatbot-backend-1,196.81%,213.7MiB / 3.825GiB,5
+14:29:13,blackdog-chatbot-db-1,74.73%,130.7MiB / 3.825GiB,5
+14:29:13,blackdog-chatbot-chatbot-1,24.34%,105.2MiB / 3.825GiB,5
+14:29:17,blackdog-chatbot-backend-1,207.13%,214.2MiB / 3.825GiB,5
+14:29:17,blackdog-chatbot-db-1,60.13%,130.8MiB / 3.825GiB,5
+14:29:17,blackdog-chatbot-chatbot-1,3.66%,95.5MiB / 3.825GiB,5
+14:29:21,blackdog-chatbot-backend-1,123.56%,214.1MiB / 3.825GiB,5
+14:29:21,blackdog-chatbot-db-1,59.76%,130.6MiB / 3.825GiB,5
+14:29:21,blackdog-chatbot-chatbot-1,19.85%,95.73MiB / 3.825GiB,5
